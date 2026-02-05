@@ -1,30 +1,42 @@
 {
   "expo": {
-    "name": "ChildcareNew",
-    "slug": "ChildcareNew",
+    "name": "Daycare Manager",
+    "slug": "daycare-manager",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.daycare.manager"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "package": "com.daycare.manager"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "scheme": "daycare",
+    "plugins": [
+      "expo-router"
+    ],
+    "extra": {
+      "EXPO_PUBLIC_SUPABASE_URL": "https://wkdjsvciamugtiidqafa.supabase.co",
+      "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_VhNtFhqmUJxE2Lxxyl9GmA_FW7hMbA4",
+      "router": {},
+      "eas": {
+        "projectId": "4c2ab91e-af67-445f-a9c6-d2249d7f6071"
+      }
+    },
+    "owner": "bniasoff"
   }
 }

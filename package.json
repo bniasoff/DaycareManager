@@ -1,7 +1,7 @@
 {
-  "name": "childcarenew",
+  "name": "daycare-manager",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
@@ -9,13 +9,34 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "expo": "~54.0.33",
-    "expo-status-bar": "~3.0.9",
+    "@hookform/resolvers": "^3.9.1",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@supabase/supabase-js": "^2.45.4",
+    "date-fns": "^3.6.0",
+    "expo": "~54.0.0",
+    "expo-constants": "~18.0.0",
+    "expo-linking": "^8.0.11",
+    "expo-router": "~6.0.0",
+    "expo-status-bar": "~3.0.0",
+    "lucide-react-native": "^0.563.0",
     "react": "19.1.0",
-    "react-native": "0.81.5"
+    "react-hook-form": "^7.53.2",
+    "react-native": "0.81.5",
+    "react-native-gesture-handler": "~2.28.0",
+    "react-native-reanimated": "~4.1.1",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
+    "react-native-svg": "^15.12.1",
+    "react-native-worklets": "^0.5.1",
+    "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.0",
+    "@types/node": "^25.2.0",
     "@types/react": "~19.1.0",
+    "babel-plugin-module-resolver": "^5.0.2",
+    "babel-preset-expo": "^54.0.10",
+    "ts-node": "^10.9.2",
     "typescript": "~5.9.2"
   },
   "private": true
