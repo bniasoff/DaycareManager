@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { Child, ChildInput } from '../types';
 
-export const useChildren = () => {
+export const useChildren = (schoolYear?: string) => {
   const [children, setChildren] = useState<Child[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -11,10 +11,15 @@ export const useChildren = () => {
     try {
       setLoading(true);
       setError(null);
-      const { data, error: fetchError } = await supabase
+      let query = supabase
         .from('children')
-        .select('*')
-        .order('first_name', { ascending: true });
+        .select('*');
+
+      if (schoolYear) {
+        query = query.eq('school_year', schoolYear);
+      }
+
+      const { data, error: fetchError } = await query.order('first_name', { ascending: true });
 
       if (fetchError) throw fetchError;
       setChildren(data || []);
@@ -23,7 +28,7 @@ export const useChildren = () => {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [schoolYear]);
 
   useEffect(() => {
     fetchChildren();

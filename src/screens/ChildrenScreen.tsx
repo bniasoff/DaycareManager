@@ -14,9 +14,13 @@ import { ChildForm } from '../components/forms/ChildForm';
 import { Child, ChildInput } from '../types';
 import { theme } from '../lib/theme';
 
-export const ChildrenScreen: React.FC = () => {
+interface ChildrenScreenProps {
+  schoolYear: string;
+}
+
+export const ChildrenScreen: React.FC<ChildrenScreenProps> = ({ schoolYear }) => {
   const router = useRouter();
-  const { children, loading, error, createChild, updateChild, deleteChild } = useChildren();
+  const { children, loading, error, createChild, updateChild, deleteChild } = useChildren(schoolYear);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -45,9 +49,9 @@ export const ChildrenScreen: React.FC = () => {
     return parts.length > 0 ? parts.join(', ') : '0 days';
   };
 
-  const handleAdd = async (data: ChildInput) => {
+  const handleAdd = async (data: Omit<ChildInput, 'school_year'>) => {
     setFormLoading(true);
-    const result = await createChild(data);
+    const result = await createChild({ ...data, school_year: schoolYear });
     setFormLoading(false);
     if (result) {
       setShowAddModal(false);
@@ -55,10 +59,10 @@ export const ChildrenScreen: React.FC = () => {
     }
   };
 
-  const handleEdit = async (data: ChildInput) => {
+  const handleEdit = async (data: Omit<ChildInput, 'school_year'>) => {
     if (!selectedChild) return;
     setFormLoading(true);
-    const success = await updateChild(selectedChild.id, data);
+    const success = await updateChild(selectedChild.id, { ...data, school_year: selectedChild.school_year });
     setFormLoading(false);
     if (success) {
       setShowEditModal(false);

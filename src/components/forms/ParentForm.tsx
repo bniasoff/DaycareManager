@@ -11,6 +11,7 @@ const parentSchema = z.object({
   first_name: z.string().min(1, 'First name is required'),
   last_name: z.string().min(1, 'Last name is required'),
   phone: z.string(),
+  address: z.string(),
 });
 
 type ParentFormData = z.infer<typeof parentSchema>;
@@ -22,6 +23,7 @@ interface ParentFormProps {
   initialData?: Parent;
   loading?: boolean;
   childLastName?: string;
+  otherParentAddress?: string;
 }
 
 export const ParentForm: React.FC<ParentFormProps> = ({
@@ -31,6 +33,7 @@ export const ParentForm: React.FC<ParentFormProps> = ({
   initialData,
   loading = false,
   childLastName = '',
+  otherParentAddress = '',
 }) => {
   const {
     control,
@@ -43,6 +46,7 @@ export const ParentForm: React.FC<ParentFormProps> = ({
       first_name: initialData?.first_name || '',
       last_name: initialData?.last_name || childLastName,
       phone: initialData?.phone || '',
+      address: (initialData?.address && initialData.address.trim() !== '') ? initialData.address : otherParentAddress,
     },
   });
 
@@ -52,15 +56,17 @@ export const ParentForm: React.FC<ParentFormProps> = ({
         first_name: initialData.first_name,
         last_name: initialData.last_name,
         phone: initialData.phone,
+        address: (initialData.address && initialData.address.trim() !== '') ? initialData.address : otherParentAddress,
       });
     } else {
       reset({
         first_name: '',
         last_name: childLastName,
         phone: '',
+        address: otherParentAddress,
       });
     }
-  }, [initialData, childLastName, reset]);
+  }, [initialData, childLastName, otherParentAddress, reset]);
 
   return (
     <View style={styles.container}>
@@ -106,6 +112,22 @@ export const ParentForm: React.FC<ParentFormProps> = ({
             error={errors.phone?.message}
             placeholder="Enter phone number (optional)"
             keyboardType="phone-pad"
+          />
+        )}
+      />
+
+      <Controller
+        control={control}
+        name="address"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <Input
+            label="Address"
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            error={errors.address?.message}
+            placeholder="Enter address (optional)"
+            multiline
           />
         )}
       />

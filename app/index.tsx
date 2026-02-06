@@ -1,28 +1,16 @@
-import React from 'react';
-import { TouchableOpacity } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
-import { Settings } from 'lucide-react-native';
-import { ChildrenScreen } from '@/screens/ChildrenScreen';
+import { Redirect } from 'expo-router';
 
 export default function HomeScreen() {
-  const router = useRouter();
+  // Calculate current school year
+  const currentDate = new Date();
+  const currentMonth = currentDate.getMonth(); // 0-11
+  const currentYear = currentDate.getFullYear();
 
-  return (
-    <>
-      <Stack.Screen
-        options={{
-          title: 'Daycare Manager',
-          headerRight: () => (
-            <TouchableOpacity
-              onPress={() => router.push('/settings')}
-              style={{ marginRight: 8, padding: 8 }}
-            >
-              <Settings size={24} stroke="#FFFFFF" />
-            </TouchableOpacity>
-          ),
-        }}
-      />
-      <ChildrenScreen />
-    </>
-  );
+  // School year starts in August/September
+  // If we're in Jan-Jul, use previous year; if Aug-Dec, use current year
+  const schoolYearStart = currentMonth < 7 ? currentYear - 1 : currentYear;
+  const schoolYearEnd = schoolYearStart + 1;
+  const schoolYear = `${schoolYearStart}-${schoolYearEnd}`;
+
+  return <Redirect href={`/year/${schoolYear}`} />;
 }

@@ -4,6 +4,7 @@ export interface Child {
   last_name: string;
   date_of_birth: string;
   notes: string;
+  school_year: string;
   created_at: string;
   updated_at: string;
 }
@@ -15,6 +16,7 @@ export interface Parent {
   first_name: string;
   last_name: string;
   phone: string;
+  address: string;
   created_at: string;
   updated_at: string;
 }
@@ -47,6 +49,7 @@ export interface ChildInput {
   last_name: string;
   date_of_birth: string;
   notes: string;
+  school_year: string;
 }
 
 export interface ParentInput {
@@ -55,6 +58,7 @@ export interface ParentInput {
   first_name: string;
   last_name: string;
   phone: string;
+  address: string;
 }
 
 export interface ContactInput {

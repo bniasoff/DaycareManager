@@ -119,6 +119,11 @@ export const ParentsTab: React.FC<ParentsTabProps> = ({ childId }) => {
                     <Text style={styles.parentPhone}>{parent.phone}</Text>
                   </TouchableOpacity>
                 )}
+                {parent.address && (
+                  <Text style={styles.parentAddress} numberOfLines={2}>
+                    {parent.address}
+                  </Text>
+                )}
               </View>
             </View>
             <View style={styles.parentActions}>
@@ -181,6 +186,7 @@ export const ParentsTab: React.FC<ParentsTabProps> = ({ childId }) => {
           onCancel={() => setShowAddModal(false)}
           loading={formLoading}
           childLastName={child?.last_name}
+          otherParentAddress={selectedParentType === 'mother' ? father?.address : mother?.address}
         />
       </Modal>
 
@@ -201,6 +207,7 @@ export const ParentsTab: React.FC<ParentsTabProps> = ({ childId }) => {
           }}
           initialData={selectedParent || undefined}
           loading={formLoading}
+          otherParentAddress={selectedParentType === 'mother' ? father?.address : mother?.address}
         />
       </Modal>
 
@@ -273,6 +280,13 @@ const styles = StyleSheet.create({
     color: theme.colors.primary,
     textAlign: 'center',
     textDecorationLine: 'underline',
+  },
+  parentAddress: {
+    fontSize: 13,
+    color: theme.colors.mutedText,
+    textAlign: 'center',
+    marginTop: theme.spacing.xs,
+    paddingHorizontal: theme.spacing.sm,
   },
   parentActions: {
     flexDirection: 'row',
